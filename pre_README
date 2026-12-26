@@ -1,0 +1,21 @@
+# Local Linux Environment Setup and Other Tools
+
+This repository contains scripts, utilities, dotfiles, and custom scripts for setting up and managing a Linux development environment, primarily focused on WSL (Windows Subsystem for Linux) with AlmaLinux.
+
+## Documenting scripts
+The standard for this directory/repo to enable automated documentation is to ensure documentation is provided by the scripts themselves.
+
+There are two primary methods used to get synopsis and documentation, in order:
+* When the executable file contains ```--help```, and does not include the string ```no--help``, that output running it with ```--help``` will be used (first line as synopsis).
+* The script will be scanned for lines that start with double hashes ```##```.
+
+A script is provided in install-scripts/readme-builder.sh that will look for executable files, and recreate local README.md:
+* If pre_README is present, it's contents will start the new ```README.md```.
+* Create a section ```Contents``` table listing all the scripts linking to full help later.
+* Create a section ```Scripts with --help output```.
+* Create a section ```Scripts self documented with double hashes```.
+* Within each, the scripts section header will link to the file followed by help output/documentation.
+* If post_README is prsent, it's contents will close the new ```README.md```
+* If ../README.md exists it will bescanned for ```^<!-- DIRNAME-TOC-Start -->$``` and ```<!-- DIRNAME-TOC-End -->$``` (where DIRNAME is name of the current directory in upper case) the lines between will be replaced by the ```Contents``` section, adjusting links to reference this README.
+* It will look at one level of directory below current and repeat the process for each.
+See below documentation for more information.

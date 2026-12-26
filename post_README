@@ -1,0 +1,49 @@
+## Quick Start
+
+1. **Clone this repository:**
+   ```bash
+   git clone <repo-url>
+   cd <repo-name>
+   ```
+
+2. **Link scripts to ~/bin**
+   ```bash
+   mkdir -p ~/bin
+   cd ~/bin
+   ln -fs <repo-path>/bin/*.sh .
+   ```
+
+3. **Install dotfiles** (review and customize first):
+   ```bash
+   ln -s <repo-path>/dotfiles/bash_profile     ~/.bash_profile
+   ln -s <repo-path>/dotfiles/gitconfig        ~/.gitconfig
+   ln -s <repo-path>/dotfiles/gitignore_global ~/.gitignore_global
+   ln -s <repo-path>/dotfiles/shellcheckrc     ~/.shellcheckrc
+   ln -s <repo-path>/dotfiles/ssh_config       ~/.ssh/config
+   ln -s <repo-path>/dotfiles/vimrc            ~/.vimrc
+   ```
+
+4. **Setup ~/.bash_profile** (if not using above .bash_profile)
+   Add to .bash_profile:
+   ```bash
+   scriptlets=(
+     bash_strings.sh        # setup func to print Bash string manipulation cheat sheet.
+     check_lost_gui_apps.sh # setup func to report on AWOL gui sessions (WSL shenanigans).
+     cred_mgmt.sh           # setup funcs to load/unload cred env vars.
+     dnf_vars.sh            # setup func to set vars as dnf/yum use them.
+     repo.sh                # setup repo func to move CWD to repo.
+     sc-filter.sh           # setup sc func to filter shellcheck output
+     ssh_agenter.sh         # setup ssh-agent.
+     venv.sh                # setup venv management function.
+   )
+   for scriptlet in ${scriptlets[@]} ; do
+     [ -e ~/bin/${scriptlet} ] && source ~/bin/${scriptlet}
+   done
+   ```
+
+## Notes
+
+- Many scripts in ```bin/``` are designed to be **sourced**, not executed directly
+- Scripts with ```--help``` support provide detailed usage information
+- Scripts without ```--help``` should self document with lines starting with ```##```.
+- WSL-specific utilities assume AlmaLinux or similar RHEL-based distribution

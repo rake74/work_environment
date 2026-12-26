@@ -1,0 +1,8 @@
+# Bin (Utilities)
+
+Shell functions and scripts for workflow automation and system management.
+
+Documentation is provided from each directly via --help output or lines that start with two hashes (##).
+See: [Documentating Scripts](#documenting-scripts) below.
+
+---
