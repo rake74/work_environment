@@ -123,7 +123,7 @@ if [ "$delete" == 'unset' ] ; then
   else
     echo "Downloading shellcheck version ${version}"
     download_url=$(
-      curl -sq "https://api.github.com/repos/koalaman/shellcheck/releases/${version}" \
+      curl -sq "https://api.github.com/repos/koalaman/shellcheck/releases/tags/${version}" \
       | jq -r '.assets[] | select(.name | contains("linux.x86_64.tar.xz")) | .browser_download_url'
     )
     curl -sqLo- "${download_url}" | tar -xJ
